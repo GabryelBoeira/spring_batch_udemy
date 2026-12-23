@@ -1,3 +1,7 @@
 # IntelliJ IDEA
 .idea/
 *.iml
+
+# Variáveis de ambiente (senhas)
+.env
+!.env.example

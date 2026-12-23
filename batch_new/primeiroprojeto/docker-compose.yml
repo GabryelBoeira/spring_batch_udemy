@@ -3,12 +3,17 @@ services:
     image: mysql:8.0
     container_name: mysql
     environment:
-    - MYSQL_ROOT_USER=root
-    - MYSQL_ROOT_PASSWORD=password
+    - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+    - MYSQL_USER=${DB_USERNAME}
+    - MYSQL_PASSWORD=${DB_PASSWORD}
+    # bancos criados pelo script em docker/mysql/init
+    - DB_NAME=${DB_NAME:-spring_batch}
+    - DB_NAME_OLD=${DB_NAME_OLD:-spring_batch_old}
     ports:
     - "3306:3306"
     volumes:
     - mysql-data:/var/lib/mysql
+    - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
 
 volumes:
   mysql-data:

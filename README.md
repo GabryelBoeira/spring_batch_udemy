@@ -18,3 +18,72 @@ Com o objetivo de gerar manutenção de códigos legados neste curso foi separad
 
 - [batch_old](https://github.com/GabryelBoeira/spring_batch_udemy/tree/main/batch_old): Representa a versão anterior a Spring Batch 5.0.
 - [batch_new](https://github.com/GabryelBoeira/spring_batch_udemy/tree/main/batch_new): Representa o código para versão superior a Spring Batch 5.0
+
+## Configuração do banco de dados
+
+Os projetos usam MySQL. Usuário e senha **não ficam no código**: são lidos de um arquivo `.env`, que está no `.gitignore` e nunca vai para o repositório. A aplicação usa um usuário próprio (`spring_batch_user`), com acesso só aos bancos dos projetos, e não o `root`.
+
+### 1. Criar o `.env` de cada projeto
+
+Cada projeto tem um modelo com os campos em branco. Copie e preencha com uma senha forte:
+
+```bash
+# batch_new
+cd batch_new/primeiroprojeto
+cp .env.batch_new .env
+
+# batch_old
+cd batch_old/PrimeiroJobSpringBatch
+cp .env.batch_old .env
+```
+
+Use o mesmo `DB_USERNAME` e `DB_PASSWORD` nos dois arquivos. Para gerar uma senha forte:
+
+```bash
+openssl rand -base64 36 | tr -dc 'A-Za-z0-9' | head -c 32; echo
+```
+
+### 2. Subir o MySQL
+
+**Opção A: MySQL novo com Docker Compose (recomendado)**
+
+```bash
+cd batch_new/primeiroprojeto
+docker compose up -d
+```
+
+Na primeira subida o MySQL cria o usuário do `.env` com acesso aos bancos `spring_batch` e `spring_batch_old` (script em `docker/mysql/init`).
+
+> Os scripts de inicialização só rodam com o volume vazio. Se você mudar usuário ou senha depois, recrie o volume com `docker compose down -v` (isso **apaga os dados**) ou use a opção B.
+
+**Opção B: MySQL que já existe**
+
+Conecte como `root` e crie o usuário uma vez, usando a mesma senha do `.env`:
+
+```sql
+CREATE USER 'spring_batch_user'@'%' IDENTIFIED BY '<senha do .env>';
+GRANT ALL PRIVILEGES ON `spring_batch`.*     TO 'spring_batch_user'@'%';
+GRANT ALL PRIVILEGES ON `spring_batch_old`.* TO 'spring_batch_user'@'%';
+FLUSH PRIVILEGES;
+```
+
+### 3. Rodar os projetos
+
+**batch_new** (Spring Boot 3, Java 21): lê o `.env` sozinho.
+
+```bash
+cd batch_new/primeiroprojeto
+./gradlew bootRun
+```
+
+**batch_old** (Spring Boot 2.2, Java 8): não lê `.env` sozinho, então carregue as variáveis antes:
+
+```bash
+cd batch_old/PrimeiroJobSpringBatch
+set -a; . ./.env; set +a
+./mvnw spring-boot:run
+```
+
+No IntelliJ, aponte o campo **Environment variables** da configuração de execução para o arquivo `.env` (nas versões antigas, use o plugin EnvFile).
+
+> O Spring Batch não executa de novo um job já concluído com os mesmos parâmetros. Para rodar outra vez, passe um parâmetro diferente, por exemplo `--args='execucao=2'` no Gradle ou `-Dspring-boot.run.arguments=execucao=2` no Maven.

@@ -4,4 +4,4 @@
 
 # Variáveis de ambiente (senhas)
 .env
-!.env.example
+!.env.batch_old

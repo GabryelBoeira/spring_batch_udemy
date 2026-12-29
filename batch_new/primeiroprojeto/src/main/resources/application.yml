@@ -23,3 +23,5 @@ spring:
       initialize-schema: always
     job:
       enabled: true
+      # com mais de um job no projeto, é preciso dizer qual executar
+      name: imprimeOlaJob

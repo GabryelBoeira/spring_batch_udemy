@@ -22,6 +22,6 @@ spring:
     jdbc:
       initialize-schema: always
     job:
-      enabled: true
-      # com mais de um job no projeto, é preciso dizer qual executar
-      name: imprimeOlaJob
+      # false: quem inicia os dois jobs é a classe ExecutaJobsRunner
+      # para rodar só um: --spring.batch.job.enabled=true --spring.batch.job.name=imprimeOlaJob
+      enabled: false

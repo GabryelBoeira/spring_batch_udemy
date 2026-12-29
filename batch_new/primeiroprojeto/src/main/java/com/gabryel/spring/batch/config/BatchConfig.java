@@ -28,25 +28,6 @@ public class BatchConfig {
         this.transactionManager = transactionManager;
     }
 
-    @Bean
-    Job arquivoDelimitadoJob(Step leituraArquivoDelimitadoStep) {
-        return new JobBuilder("arquivoDelimitadoJob", jobRepository)
-                .start(leituraArquivoDelimitadoStep)
-                .incrementer(new RunIdIncrementer())
-                .build();
-    }
-
-    @Bean
-    Step leituraArquivoDelimitadoStep() {
-        return new StepBuilder("leituraArquivoDelimitadoStep", jobRepository)
-                .<String, String>chunk(1)
-                .transactionManager(transactionManager)
-                .reader(new ListItemReader<>(Collections.singletonList("Hello World!")))
-                .processor(item -> item)
-                .writer(items -> items.forEach(System.out::println))
-                .build();
-    }
-
     // Sem RunIdIncrementer: no Spring Batch 6, um job com incrementer ignora os parâmetros informados.
     @Bean
     Job imprimeOlaJob() {

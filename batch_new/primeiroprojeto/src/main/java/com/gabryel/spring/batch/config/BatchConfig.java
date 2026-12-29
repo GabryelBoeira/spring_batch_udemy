@@ -1,4 +1,4 @@
-package com.gabryel.spring.batch;
+package com.gabryel.spring.batch.config;
 
 import org.springframework.batch.core.job.Job;
 import org.springframework.batch.core.job.parameters.RunIdIncrementer;

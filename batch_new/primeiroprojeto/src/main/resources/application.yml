@@ -2,7 +2,11 @@ spring:
   application:
     name: primeiroprojeto
   config:
-    import: optional:file:.env[.properties]
+    # pasta do projeto, batch_new ou raiz do repositório
+    import:
+      - optional:file:batch_new/primeiroprojeto/.env[.properties]
+      - optional:file:primeiroprojeto/.env[.properties]
+      - optional:file:.env[.properties]
   datasource:
     url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:spring_batch}?createDatabaseIfNotExist=true
     username: ${DB_USERNAME}

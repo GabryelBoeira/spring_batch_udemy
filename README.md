@@ -76,14 +76,13 @@ cd batch_new/primeiroprojeto
 ./gradlew bootRun
 ```
 
-**batch_old** (Spring Boot 2.2, Java 8): não lê `.env` sozinho, então carregue as variáveis antes:
+**batch_old** (Spring Boot 2.2, Java 8): também lê o `.env` sozinho.
 
 ```bash
 cd batch_old/PrimeiroJobSpringBatch
-set -a; . ./.env; set +a
 ./mvnw spring-boot:run
 ```
 
-No IntelliJ, aponte o campo **Environment variables** da configuração de execução para o arquivo `.env` (nas versões antigas, use o plugin EnvFile).
+No IntelliJ, basta executar a classe principal: o `.env` é encontrado com a IDE aberta na raiz do repositório, em `batch_old`/`batch_new` ou na pasta do projeto. Variáveis de ambiente, se definidas, têm prioridade sobre o `.env`.
 
 > O Spring Batch não executa de novo um job já concluído com os mesmos parâmetros. Para rodar outra vez, passe um parâmetro diferente, por exemplo `--args='execucao=2'` no Gradle ou `-Dspring-boot.run.arguments=execucao=2` no Maven.

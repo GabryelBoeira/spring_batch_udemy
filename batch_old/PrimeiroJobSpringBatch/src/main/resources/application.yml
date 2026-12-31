@@ -1,8 +1,9 @@
 spring:
   application:
     name: PrimeiroJobSpringBatch
+  # Banco principal: tabelas de controle do Spring Batch
   datasource:
-    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:spring_batch_old}?createDatabaseIfNotExist=true
+    url: jdbc:mysql://${DB_HOST}:${DB_PORT}/${DB_NAME}?createDatabaseIfNotExist=true
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -14,3 +15,11 @@ spring:
         dialect: org.hibernate.dialect.MySQLDialect
   batch:
     initialize-schema: always
+
+# Segundo banco: dados da aplicação (ver DataSourceConfig)
+app:
+  datasource:
+    url: jdbc:mysql://${DB_HOST}:${DB_PORT}/${APP_DB_NAME}?createDatabaseIfNotExist=true
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver

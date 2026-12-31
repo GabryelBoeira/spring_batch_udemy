@@ -9,6 +9,7 @@ services:
     # bancos criados pelo script em docker/mysql/init
     - DB_NAME=${DB_NAME:-spring_batch}
     - DB_NAME_OLD=${DB_NAME_OLD:-spring_batch_old}
+    - DB_NAME_OLD_APP=${DB_NAME_OLD_APP:-spring_batch_old_app}
     ports:
     - "3306:3306"
     volumes:

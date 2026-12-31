@@ -20,9 +20,17 @@ repositories {
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-batch-jdbc'
+    implementation 'org.springframework.boot:spring-boot-starter-log4j2'
     runtimeOnly 'com.mysql:mysql-connector-j'
     testImplementation 'org.springframework.boot:spring-boot-starter-batch-jdbc-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // Troca o Logback, padrão do Spring Boot, pelo Log4j2
+    modules {
+        module('org.springframework.boot:spring-boot-starter-logging') {
+            replacedBy 'org.springframework.boot:spring-boot-starter-log4j2', 'Usar Log4j2 no lugar do Logback'
+        }
+    }
 }
 
 tasks.named('test') {

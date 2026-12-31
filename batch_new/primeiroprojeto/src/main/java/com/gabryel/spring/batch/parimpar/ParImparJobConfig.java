@@ -1,5 +1,7 @@
 package com.gabryel.spring.batch.parimpar;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.batch.core.job.Job;
 import org.springframework.batch.core.job.builder.JobBuilder;
 import org.springframework.batch.core.job.parameters.RunIdIncrementer;
@@ -17,6 +19,8 @@ import java.util.List;
 
 @Configuration
 public class ParImparJobConfig {
+
+    private static final Logger log = LoggerFactory.getLogger(ParImparJobConfig.class);
 
     private final JobRepository jobRepository;
     private final PlatformTransactionManager transactionManager;
@@ -52,9 +56,9 @@ public class ParImparJobConfig {
         return new IteratorItemReader<>(numberList.iterator());
     }
 
-    // Escrita: imprime no console os itens do chunk.
+    // Escrita: registra no log os itens do chunk.
     ItemWriter<String> parImparWriter() {
-        return items -> items.forEach(System.out::println);
+        return items -> items.forEach(log::info);
     }
 
 }

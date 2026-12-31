@@ -52,7 +52,7 @@ cd batch_new/primeiroprojeto
 docker compose up -d
 ```
 
-Na primeira subida o MySQL cria o usuário do `.env` com acesso aos bancos `spring_batch`, `spring_batch_old` e `spring_batch_old_app` (script em `docker/mysql/init`).
+Na primeira subida o MySQL cria o usuário do `.env` com acesso aos bancos `spring_batch`, `spring_batch_app`, `spring_batch_old` e `spring_batch_old_app` (script em `docker/mysql/init`).
 
 > Os scripts de inicialização só rodam com o volume vazio. Se você mudar usuário ou senha depois, recrie o volume com `docker compose down -v` (isso **apaga os dados**) ou use a opção B.
 
@@ -63,12 +63,18 @@ Conecte como `root` e crie o usuário uma vez, usando a mesma senha do `.env`:
 ```sql
 CREATE USER 'spring_batch_user'@'%' IDENTIFIED BY '<senha do .env>';
 GRANT ALL PRIVILEGES ON `spring_batch`.*     TO 'spring_batch_user'@'%';
+GRANT ALL PRIVILEGES ON `spring_batch_app`.* TO 'spring_batch_user'@'%';
 GRANT ALL PRIVILEGES ON `spring_batch_old`.* TO 'spring_batch_user'@'%';
 GRANT ALL PRIVILEGES ON `spring_batch_old_app`.* TO 'spring_batch_user'@'%';
 FLUSH PRIVILEGES;
 ```
 
-O `batch_old` usa dois bancos: `spring_batch_old` (`DB_NAME`), com as tabelas de controle do Spring Batch, e `spring_batch_old_app` (`APP_DB_NAME`), para os dados da aplicação.
+Cada projeto usa dois bancos, definidos no `.env`:
+
+| Projeto | Controle do Spring Batch (`DB_NAME`) | Dados da aplicação (`APP_DB_NAME`) |
+|---|---|---|
+| batch_new | `spring_batch` | `spring_batch_app` |
+| batch_old | `spring_batch_old` | `spring_batch_old_app` |
 
 ### 3. Rodar os projetos
 

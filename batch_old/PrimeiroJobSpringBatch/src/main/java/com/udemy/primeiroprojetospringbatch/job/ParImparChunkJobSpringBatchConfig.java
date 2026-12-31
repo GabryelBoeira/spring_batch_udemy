@@ -1,4 +1,4 @@
-package com.udemy.primeiroprojetospringbatch.config;
+package com.udemy.primeiroprojetospringbatch.job;
 
 import org.springframework.batch.core.Job;
 import org.springframework.batch.core.Step;

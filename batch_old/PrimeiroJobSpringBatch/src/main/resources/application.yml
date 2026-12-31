@@ -11,6 +11,6 @@ spring:
       ddl-auto: update
     properties:
       hibernate:
-        dialect: org.hibernate.dialect.MySQLDialec
+        dialect: org.hibernate.dialect.MySQLDialect
   batch:
     initialize-schema: always

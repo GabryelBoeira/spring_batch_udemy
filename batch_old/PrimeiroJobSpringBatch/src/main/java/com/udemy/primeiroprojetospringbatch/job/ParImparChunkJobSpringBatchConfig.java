@@ -1,5 +1,7 @@
 package com.udemy.primeiroprojetospringbatch.job;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.batch.core.Job;
 import org.springframework.batch.core.Step;
 import org.springframework.batch.core.configuration.annotation.EnableBatchProcessing;
@@ -18,6 +20,8 @@ import java.util.List;
 @Configuration
 @EnableBatchProcessing
 public class ParImparChunkJobSpringBatchConfig {
+
+    private static final Logger log = LoggerFactory.getLogger(ParImparChunkJobSpringBatchConfig.class);
 
     private final JobBuilderFactory jobBuilderFactory;
     private final StepBuilderFactory stepBuilderFactory;
@@ -72,9 +76,9 @@ public class ParImparChunkJobSpringBatchConfig {
         return new FunctionItemProcessor<>(item -> item % 2 == 0 ? ("Item é Par: " + item) : ("Item é Impar " + item));
     }
 
-    // Escrita: imprime no console os itens do chunk.
+    // Escrita: registra no log os itens do chunk.
     ItemWriter<String> parImparWriter(){
-        return items -> items.forEach(System.out::println);
+        return items -> items.forEach(log::info);
     }
 
 }

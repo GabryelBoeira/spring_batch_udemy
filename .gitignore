@@ -2,6 +2,9 @@
 .idea/
 *.iml
 
+# Arquivos de log
+logs/
+
 # Variáveis de ambiente (senhas)
 .env
 !.env.batch_old

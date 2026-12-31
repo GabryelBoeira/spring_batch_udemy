@@ -1,5 +1,7 @@
 package com.udemy.primeiroprojetospringbatch.tasklet;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.batch.core.StepContribution;
 import org.springframework.batch.core.configuration.annotation.StepScope;
 import org.springframework.batch.core.scope.context.ChunkContext;
@@ -12,6 +14,8 @@ import org.springframework.stereotype.Component;
 @StepScope
 public class ImprimeOlaTasklet implements Tasklet {
 
+    private static final Logger log = LoggerFactory.getLogger(ImprimeOlaTasklet.class);
+
     @Value("#{jobParameters['name'] ?: 'Spring Boot'}")
     private String name;
 
@@ -20,7 +24,7 @@ public class ImprimeOlaTasklet implements Tasklet {
 
     @Override
     public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception {
-        System.out.println(saudacao + " " + name);
+        log.info("{} {}", saudacao, name);
         return RepeatStatus.FINISHED;
     }
 

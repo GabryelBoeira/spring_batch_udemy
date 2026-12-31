@@ -16,6 +16,9 @@ spring:
   batch:
     initialize-schema: always
 
+logging:
+  config: classpath:log4j2-spring.xml
+
 # Segundo banco: dados da aplicação (ver DataSourceConfig)
 app:
   datasource:

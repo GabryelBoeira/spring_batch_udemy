@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+
+    <Properties>
+        <!-- Pasta dos arquivos de log. Para mudar: logging.file.path no application.yml -->
+        <Property name="PASTA_LOG">${sys:LOG_PATH:-logs}</Property>
+        <Property name="ARQUIVO_LOG">primeiroprojeto</Property>
+        <Property name="PADRAO">%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%t] %c{1.} : %m%n%throwable</Property>
+    </Properties>
+
+    <Appenders>
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="${PADRAO}" charset="UTF-8"/>
+        </Console>
+
+        <!-- Novo arquivo a cada dia ou ao chegar em 10 MB. Os antigos são compactados e apagados após 30 dias. -->
+        <RollingFile name="Arquivo"
+                     fileName="${PASTA_LOG}/${ARQUIVO_LOG}.log"
+                     filePattern="${PASTA_LOG}/${ARQUIVO_LOG}-%d{yyyy-MM-dd}-%i.log.gz">
+            <PatternLayout pattern="${PADRAO}" charset="UTF-8"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy/>
+                <SizeBasedTriggeringPolicy size="10 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="10">
+                <Delete basePath="${PASTA_LOG}">
+                    <IfFileName glob="${ARQUIVO_LOG}-*.log.gz"/>
+                    <IfLastModified age="30d"/>
+                </Delete>
+            </DefaultRolloverStrategy>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <!-- Código do projeto: use DEBUG para ver mais detalhes -->
+        <Logger name="com.gabryel.spring.batch" level="INFO"/>
+        <Logger name="org.springframework.batch" level="INFO"/>
+
+        <Root level="INFO">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="Arquivo"/>
+        </Root>
+    </Loggers>
+
+</Configuration>

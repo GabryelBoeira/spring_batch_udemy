@@ -2,15 +2,15 @@ spring:
   application:
     name: PrimeiroJobSpringBatch
   datasource:
-    url: jdbc:mysql://localhost:3306/spring_batch_old?createDatabaseIfNotExist=true
-    username: root
-    password: password
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:spring_batch_old}?createDatabaseIfNotExist=true
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:
       ddl-auto: update
     properties:
       hibernate:
-        dialect: org.hibernate.dialect.MySQLDialec
+        dialect: org.hibernate.dialect.MySQLDialect
   batch:
     initialize-schema: always
